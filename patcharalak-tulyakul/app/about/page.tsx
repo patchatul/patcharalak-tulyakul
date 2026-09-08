@@ -24,6 +24,7 @@ interface Activities {
   club: string;
   role: string;
   time: string;
+  desc: string;
 }
 
 const activities: Activities[] = [
@@ -31,34 +32,40 @@ const activities: Activities[] = [
     club: "Society of Asian Scientists and Engineers (SASE)",
     role: "Marketing Chair",
     time: "June 2026 - Present",
+    desc: "",
   },
   {
     club: "Women in Computer Science and Engineering (WiCSE)",
     role: "Social Media Manager",
     time: "May 2026 - Present",
+    desc: "",
   },
   {
     club: "Rewriting the Code",
     role: "Member",
     time: "May 2026 - Present",
+    desc: "",
   },
   {
     club: "Association for Computing Machinery (ACM)",
     role: "Web Designer",
     time: "May 2026 - June 2026",
+    desc: "",
   },
   {
     club: "Women in Computer Science and Engineering  (WiCSE)",
     role: "Marketing Shadow",
     time: "Mar 2026 - May 2026",
+    desc: "",
   },
   {
     club: "Data Science at USF",
     role: "Workshop Apprentice",
     time: "Mar 2026 - Apr 2026",
+    desc: "",
   },
 ];
-const ActivitiesCards: React.FC<Activities> = ({ club, role, time }) => {
+const ActivitiesCards: React.FC<Activities> = ({ club, role, time, desc }) => {
   return (
     <div className="flex gap-3 ">
       <div className="flex flex-col items-center shrink-0 w-6">
@@ -72,6 +79,7 @@ const ActivitiesCards: React.FC<Activities> = ({ club, role, time }) => {
           <p className="">{role}</p>
           <p className="text-right">{club}</p>
         </div>
+          <p className="font-light font-inter">{desc}</p>
       </div>
     </div>
   );
@@ -80,26 +88,42 @@ interface Work {
   work: string;
   role: string;
   time: string;
+  desc: string[];
 }
 
 const work: Work[] = [
   {
-    work: "Herzing University, Remote, USA",
-    role: "Instructional Design Intern",
-    time: "June 2026 - Present",
-  },
-  {
     work: "Boromarajonani College of Nursing, Trang, TH",
     role: "English Tutor",
-    time: "Apr 2022 - Present",
+    time: "Apr 2022 - Sep 2026",
+    desc: [
+      "Conducted 1-on-1 and small-group online tutoring sessions to international students of diverse age groups.",
+      "Prepared 200+ students for college-level English proficiency exams, increasing pass rates from 40% to 80%.",
+    ],
   },
-  { 
+  {
+    work: "Herzing University, Remote, USA",
+    role: "Instructional Design Intern",
+    time: "June 2026 - Aug 2026",
+    desc: [
+      "Collaborate with 4+ instructional designers to create learner-centered online courses on Canvas with DesignPlus.",
+      "Troubleshot 40+ Canvas courses with UDOIT, resolving 4000+ accessibility issues from 50% to 100%.",
+      "Create Copilot AI agents to generate interactive learning materials and engagement strategies.",
+    ],
+  },
+
+  {
     work: "Freelance, Tampa FL, USA",
     role: "Frontend Developer & Scrum Master",
     time: "Aug 2025 - Jan 2026",
+    desc: [
+      "Led a cross-functional team of 7 remote full-time developers (front-end, back-end, full stack, and data engineers) to build a responsive flashcard and mock exam website and mobile application for medical students.",
+      "Designed UI/UX components in Figma and developed the front-end using React, Vite, TypeScript, and Tailwind CSS, delivering faster performance and improving usability by 60%.",
+      "Implemented Agile/Scrum methodologies to manage sprints across all development stages and multiple time zones using Gitlab, Slack, Google Meet, and Jira, increasing team productivity and delivery velocity by 80%. ",
+    ],
   },
 ];
-const WorkCards: React.FC<Work> = ({ work, role, time }) => {
+const WorkCards: React.FC<Work> = ({ work, role, time, desc }) => {
   return (
     <div className="flex gap-3">
       <div className="flex flex-col items-center shrink-0 w-6">
@@ -113,6 +137,13 @@ const WorkCards: React.FC<Work> = ({ work, role, time }) => {
           <p className="font-medium">{role}</p>
           <p className="text-right">{work}</p>
         </div>
+        <ul>
+          {desc.map((item, index) => (
+            <li key={index} className="font-light font-inter list-disc list-inside">
+              {item}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
@@ -144,19 +175,21 @@ function About() {
                 work={work.work}
                 role={work.role}
                 time={work.time}
+                desc={work.desc}
               />
             </Reveal>
           ))}
         </div>
 
         <div className="fade-up fade-up-delay">
-          <h2 className="section-heading border-b">Activities</h2>
+          <h2 className="section-heading border-b">Leadership Activities</h2>
           {activities.map((activity) => (
             <Reveal key={activity.club}>
               <ActivitiesCards
                 club={activity.club}
                 role={activity.role}
                 time={activity.time}
+                desc={activity.desc}
               />
             </Reveal>
           ))}
