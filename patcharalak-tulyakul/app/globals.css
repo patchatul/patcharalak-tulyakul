@@ -326,6 +326,34 @@ a:hover .name-flip-back {
     text-align: center;
   }
 }
+/* small logo in the bottom-right corner while the header logo is off screen */
+.logo-float {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  cursor: pointer;
+}
+/* its hint sits above it instead, arrow pointing down, with a background so
+   it stays readable over the page content */
+.logo-float .logo-hint {
+  top: auto;
+  bottom: calc(100% + 0.25rem);
+  left: auto;
+  right: 0;
+  transform: none;
+  flex-direction: column;
+  align-items: flex-end;
+  width: auto;
+  white-space: nowrap;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.5rem;
+  background-color: var(--primary-bg);
+}
+.logo-float .logo-hint-arrow {
+  rotate: none;
+  margin-right: 0.5rem; /* centred over the 3rem logo */
+}
 @media (prefers-reduced-motion: reduce) {
   .logo-hint-arrow { animation: none; }
 }
