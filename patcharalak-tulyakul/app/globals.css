@@ -280,6 +280,56 @@ a:hover .name-flip-back {
   .name-flip-front, .name-flip-back { animation: none; }
 }
 
+/* "click for more flowers" hint below the navbar logo (Nav.tsx), arrow
+   pointing up at the logo. Nav.tsx renders it after the logo's demo flower
+   burst; it fades in, stays ~4s, fades out.
+   Total animation 5s: 0.5s in, 4s visible, 0.5s out. */
+.logo-hint {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column-reverse; /* arrow above the text */
+  align-items: center;
+  white-space: nowrap;
+  pointer-events: none;
+  font-family: FontPat, sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.1;
+  opacity: 0;
+  /* only rendered once Nav.tsx decides to show it (after the demo burst) */
+  animation: logo-hint 5s ease both;
+}
+.logo-hint-arrow {
+  font-family: sans-serif;
+  font-size: 0.9rem;
+  rotate: 180deg; /* ↓ becomes ↑, pointing at the logo */
+  animation: logo-hint-bob 0.8s ease-in-out infinite alternate;
+}
+@keyframes logo-hint {
+  0%   { opacity: 0; translate: 0 6px; }
+  10%  { opacity: 1; translate: 0 0; }
+  90%  { opacity: 1; translate: 0 0; }
+  100% { opacity: 0; translate: 0 6px; }
+}
+@keyframes logo-hint-bob {
+  from { transform: translateY(0); }
+  to   { transform: translateY(3px); }
+}
+/* below lg the logo is near the screen edge: wrap the text to the logo's
+   width so it isn't cut off */
+@media (max-width: 1023px) {
+  .logo-hint {
+    white-space: normal;
+    width: 5rem;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-hint-arrow { animation: none; }
+}
+
 .reveal-card {
   opacity: 0;
   transform: translateY(24px);
