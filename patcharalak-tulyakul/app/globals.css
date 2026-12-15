@@ -92,7 +92,7 @@ body {
   position: relative;
   margin-top: 1.5rem;
   margin-bottom: 1.5rem;
-  font-size: 1.25rem;
+  font-size: 1.5rem;
 }
 /*
 .section-heading::before {
@@ -190,6 +190,94 @@ a:hover {
     margin: 0;
     padding: 6px;
   }
+}
+
+/* Name flip: each letter has two faces (front = normal font, back = FontPat).
+   Letters flip one after another (left -> right): the front turns away to
+   edge-on, then the FontPat face turns in. Only transform/opacity animate,
+   so layout never shifts. Used by FlipText.tsx (--d = 0.5s + 0.05s per
+   letter). Flip 0.4s, cycle 8.75s:
+     0      - 0.4s    flip to FontPat  (0% -> 2.29% edge-on -> 4.57%)
+     4.35s  - 4.75s   flip back        (49.71% -> 52% edge-on -> 54.29%)
+     4.75s  - 8.75s   normal font for 4s, then repeat
+   20 letters -> 0.95s stagger, so the full FontPat name holds 3s.
+   If the timing changes, recompute these percentages of the cycle. */
+.name-flip {
+  white-space: nowrap;
+}
+.name-flip-letter {
+  /* both faces share one grid cell and are aligned on the text baseline,
+     so the FontPat glyphs sit on the same line as the original text */
+  display: inline-grid;
+  align-items: baseline;
+}
+.name-flip-front,
+.name-flip-back {
+  grid-area: 1 / 1;
+}
+.name-flip-front,
+.name-flip-back {
+  animation-duration: 8.75s;
+  animation-iteration-count: infinite;
+  animation-delay: var(--d, 0s);
+  animation-fill-mode: backwards;
+}
+.name-flip-front {
+  display: inline-block;
+  animation-name: name-flip-front;
+}
+.name-flip-back {
+  /* zero width + zero line-height: the bigger glyph overflows (centred over
+     the original letter) without changing the row's width or height */
+  justify-self: center;
+  width: 0;
+  line-height: 0;
+  display: flex;
+  justify-content: center;
+  white-space: pre;
+  font-family: FontPat, sans-serif;
+  /* fixed size relative to the normal text, so it's identical for every word
+     and every screen width (1.36em ≈ same width as the Special Gothic name) */
+  font-size: var(--pat-size, 1.36em);
+  /* FontPat glyphs sit above their baseline; nudge them down to line up */
+  position: relative;
+  top: 0.18em;
+  opacity: 0;
+  animation-name: name-flip-back;
+}
+@keyframes name-flip-front {
+  0% {
+    transform: perspective(600px) rotateX(0deg); opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  2.29% { transform: perspective(600px) rotateX(90deg); opacity: 1; }
+  2.3%, 51.99% { transform: perspective(600px) rotateX(90deg); opacity: 0; }
+  52% {
+    transform: perspective(600px) rotateX(-90deg); opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  54.29%, 100% { transform: perspective(600px) rotateX(0deg); opacity: 1; }
+}
+@keyframes name-flip-back {
+  0%, 2.29% { transform: perspective(600px) rotateX(-90deg); opacity: 0; }
+  2.3% {
+    transform: perspective(600px) rotateX(-90deg); opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  4.57%, 49.71% {
+    transform: perspective(600px) rotateX(0deg); opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  51.99% { transform: perspective(600px) rotateX(90deg); opacity: 1; }
+  52%, 100% { transform: perspective(600px) rotateX(90deg); opacity: 0; }
+}
+/* letters are inline-blocks, so the link's hover underline must go on them */
+a:hover .name-flip-front,
+a:hover .name-flip-back {
+  text-decoration: underline 1px wavy var(--primary-text-color);
+}
+@media (prefers-reduced-motion: reduce) {
+  .name-flip-front, .name-flip-back { animation: none; }
 }
 
 .reveal-card {
