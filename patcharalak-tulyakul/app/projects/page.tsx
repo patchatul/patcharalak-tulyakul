@@ -5,7 +5,7 @@ import LittleLemon from "../../public/LittleLemon.png";
 import LittleLemonUXUI from "../../public/LittleLemonUXUI.png";
 import StockPrediction from "../../public/Stockprediction.png";
 import MovieRecommedation from "../../public/Movierecommendation.png";
-import StockTracking from "../../public/StockTracking.png";
+import StockTrack from "../../public/StockTrack.png";
 import GuineapigPhotobooth from "../../public/Guineapigphotobooth.png";
 import PhotoToFlower from "../../public/Phototoflower.png";
 import EscapeRoom from "../../public/EscapeRoom.png";
@@ -56,11 +56,11 @@ const projects: ProjectList[] = [
   },
   {
     title: "Stock Tracking",
-    link: "https://deep-dress-20663150.figma.site/",
-    img: StockTracking,
+    link: "https://stocktrack-web.onrender.com/",
+    img: StockTrack,
     alt: "Stock Portfolio Tracking and Analysis Website",
-    desc: "Developed a stock portfolio tracking and analysis website with Figma.",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Figma"],
+    desc: "Built a full-stack stock portfolio tracking and analysis website with user authentication, stock data visualization, and portfolio management features.",
+    tech: ["React.js", "TypeScript", "Vite", "Tailwind CSS", "Figma", "Python", "FastAPI", "Supabase", "PostgreSQL"],
   },
   {
     title: "Guinea Pig Photo Booth",
