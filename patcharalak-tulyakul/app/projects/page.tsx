@@ -11,6 +11,7 @@ import PhotoToFlower from "../../public/Phototoflower.png";
 import EscapeRoom from "../../public/EscapeRoom.png";
 import RealGarden from "../../public/RealGarden.png";
 import SASEwebsite from "../../public/SASEwebsite.png";
+import USFclassmap from "../../public/USFclassmap.png";
 
 interface ProjectList {
   title: string;
@@ -22,6 +23,14 @@ interface ProjectList {
 }
 
 const projects: ProjectList[] = [
+  {title: "USF Class Registration Map",
+    link: "https://class-registration-map.vercel.app/",
+    img: USFclassmap,
+    alt: "USF Class Registration Map Website",
+    desc: "Developed a responsive web app that visualizes USF class registration schedule on a map",
+    tech: ["React.js", "TypeScript", "Tailwind CSS", "Vite", "Node.js", "OpenStreetMap API", "jsPDF"],
+
+  },
   {
     title: "SASE Website",
     link: "https://sase-website.vercel.app/",
